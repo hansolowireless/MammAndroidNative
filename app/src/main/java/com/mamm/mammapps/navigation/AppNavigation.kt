@@ -191,8 +191,10 @@ fun NavGraphBuilder.navigationGraph(navController: NavHostController) {
             VideoPlayerScreen(
                 playedContent = it,
                 onSessionExpired = {
+                    // Se vacía la pila: el autologin suele recuperar la sesión y, si no, al
+                    // volver atrás desde Home se llegaría al player ya liberado
                     navController.navigate(AppRoute.LOGIN.route) {
-                        popUpTo(AppRoute.LOGOUT.route) { inclusive = true }
+                        popUpTo(navController.graph.id) { inclusive = true }
                     }
                 }
             )

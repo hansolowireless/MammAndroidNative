@@ -23,7 +23,7 @@ fun GetMemoriesException.toResId(): Int {
 fun LoginException.toResId(): Int {
     return when (this) {
         is LoginException.InvalidCredentials -> R.string.error_invalid_credentials
-        is LoginException.Generic -> R.string.error_content_generic
+        is LoginException.Generic -> R.string.error_login_failed
     }
 }
 

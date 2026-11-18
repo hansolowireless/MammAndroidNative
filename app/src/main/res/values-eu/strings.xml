@@ -121,6 +121,7 @@
     <string name="error_subscription_in_process">Zure harpidetza izapidetzen ari da. Galdetu zure operadoreari</string>
     <string name="error_content_generic">Ez dago edukirik erakusteko</string>
     <string name="error_invalid_credentials">Erabiltzaile-izena edo pasahitza ez dira baliozkoak</string>
+    <string name="error_login_failed">Ezin izan da saioa hasi. Egiaztatu konexioa eta saiatu berriro.</string>
     <string name="error_memories_no_content">Oraindik ez duzu oroitzapenik kargatu zure kontuan!\n\nSartu zure erabiltzailearekin misrecuerdos.masmediatv.es helbidean, gorde eta streaming bidez ikusi nahi dituzun bideoak eta argazkiak kargatzeko. Handik streaming bideo-formatura bihur ditzakezu, nahi duzunean edozein gailutatik +MEDIA aplikazioaren bidez ikusteko\n\nEskatu zerbitzu honi buruzko informazio gehiago zure operadoreari eta hasi zaitez zure oroitzapen gogokoenak gozatzen eta partekatzen!</string>
     <string name="error_session_expired">Zure saioa iraungi da. Saioa berriro hasi behar duzu</string>
     <string name="ok">Ok</string>

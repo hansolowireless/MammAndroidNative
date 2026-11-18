@@ -121,6 +121,7 @@
     <string name="error_subscription_in_process">Your subscription is being processed. Please contact your provider</string>
     <string name="error_content_generic">No content to display</string>
     <string name="error_invalid_credentials">Invalid username or password</string>
+    <string name="error_login_failed">Could not sign in. Check your connection and try again.</string>
     <string name="error_memories_no_content">You don\'t have any memories uploaded to your account yet!\n\nSign in at misrecuerdos.masmediatv.es to upload the videos and photos you want to store and watch by streaming. From there you can convert them to a streaming video format and watch them whenever you like, on any device, through the +MEDIA app.\n\nAsk your provider for more information about this service and start enjoying and sharing your favorite memories!</string>
     <string name="error_session_expired">Your session has expired. Please sign in again</string>
     <string name="ok">Ok</string>

@@ -11,6 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mamm.mammapps.R
+import com.mamm.mammapps.domain.model.exception.LoginException
 import com.mamm.mammapps.ui.component.LocalIsTV
 import com.mamm.mammapps.ui.component.common.LoadingSpinner
 import com.mamm.mammapps.ui.component.login.LoginMobile
@@ -49,7 +51,9 @@ fun LoginScreen(
                 state.throwable?.let {
                     Toast.makeText(
                         context,
-                        context.getString(it.toResId()),
+                        // Errores de red/SSL no son LoginException: mensaje de login fallido,
+                        // no el genérico de "no hay contenido"
+                        context.getString((it as? LoginException)?.toResId() ?: R.string.error_login_failed),
                         Toast.LENGTH_SHORT
                     ).show()
                 }

@@ -23,8 +23,10 @@ fun Int.toGetMemoriesException() : GetMemoriesException {
 
 fun Int.toLoginException(): LoginException {
     return when (this) {
+        // El IDM responde 400 a usuario/contraseña incorrectos ("Contraseña no coincide")
         HttpURLConnection.HTTP_BAD_REQUEST -> LoginException.InvalidCredentials
-        else -> LoginException.InvalidCredentials
+        // El resto (404, 5xx con el IDM caído...) no son credenciales incorrectas
+        else -> LoginException.Generic("Error with response code: $this")
     }
 }
 
