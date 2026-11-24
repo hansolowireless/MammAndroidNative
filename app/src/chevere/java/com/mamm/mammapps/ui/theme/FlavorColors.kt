@@ -25,7 +25,7 @@ val FlavorColorScheme = darkColorScheme(
     surfaceVariant = Color(0xFF2F2F2F),
     onSurfaceVariant = Color(0xFFB3B3B3),
 
-    error = Color(0xFFFFB4AB),
+    error = Color(0xFFFF5A5A), // rojo legible sobre negro (contraste ~6.9:1)
     onError = Color(0xFF690005),
 
     outline = Color(0xFF3A3A3A),

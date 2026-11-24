@@ -8,10 +8,13 @@
     <string name="no">No</string>
     <string name="do_you_want_exit">Vuoi uscire dall\'applicazione?</string>
     <string name="tv_code">Codice TV</string>
-    <string name="tv_code_instructions">Accedi con la tua applicazione mobile alla sezione "Informazioni" e inserisci questo codice.</string>
+    <string name="tv_code_instructions">Accedi con la tua applicazione mobile alla sezione \"Informazioni\" e inserisci questo codice.</string>
     <string name="tv_code_expiration">Il codice scadrà tra %d secondi.</string>
     <string name="tv_code_expired">Il codice è scaduto</string>
     <string name="request_new_code">Richiedi nuovo codice</string>
+    <string name="login_with_account">Accedi con il tuo account</string>
+    <string name="login_with_mobile">Oppure accedi dal cellulare</string>
+    <string name="login_or">oppure</string>
     <string name="auth_tv_code_button">Autentica dispositivo TV</string>
     <string name="auth_tv_code_dialog_title">Autentica TV</string>
     <string name="auth_tv_code_dialog_message">Inserisci il codice mostrato sulla TV.</string>

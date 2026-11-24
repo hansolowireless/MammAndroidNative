@@ -26,6 +26,7 @@ import com.mamm.mammapps.ui.theme.TextPrimary
 @Composable
 fun LoginMobile(
     modifier: Modifier = Modifier,
+    errorMessage: String? = null,
     onLogin: (String, String) -> Unit
 ) {
     Column(
@@ -50,7 +51,8 @@ fun LoginMobile(
         Spacer(modifier = Modifier.height(40.dp))
         LoginForm(
             onLogin = { email, password -> onLogin(email, password) },
-            showInitialText = false
+            showInitialText = false,
+            errorMessage = errorMessage
         )
         Spacer(modifier = Modifier.height(40.dp))
         Text(

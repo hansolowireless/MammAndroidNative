@@ -16,10 +16,13 @@
     <string name="logout">Saioa itxi</string>
     <string name="forgot_password">Pasahitza ahaztu duzu?</string>
     <string name="tv_code">TB kodea</string>
-    <string name="tv_code_instructions">Sartu mugikorreko aplikazioan "Honi buruz" atalera eta idatzi kode hau.</string>
+    <string name="tv_code_instructions">Sartu mugikorreko aplikazioan \"Honi buruz\" atalera eta idatzi kode hau.</string>
     <string name="tv_code_expiration">Kodea %d segundotan iraungiko da.</string>
     <string name="tv_code_expired">Kodea iraungi da</string>
     <string name="request_new_code">Eskatu kode berria</string>
+    <string name="login_with_account">Sartu zure kontuarekin</string>
+    <string name="login_with_mobile">Edo sartu mugikorretik</string>
+    <string name="login_or">edo</string>
     <string name="auth_tv_code_button">Autentifikatu TB gailua</string>
     <string name="auth_tv_code_dialog_title">Autentifikatu TB</string>
     <string name="auth_tv_code_dialog_message">Idatzi telebistak erakusten duen kodea.</string>

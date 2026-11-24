@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -34,6 +34,9 @@ class LoginViewModel @Inject constructor(
 
     companion object {
         const val TAG = "LoginViewModel"
+        // Renovaciones automáticas del código de TV antes de pedir al usuario que lo solicite:
+        // evita generar códigos sin fin con el deco olvidado en la pantalla de login
+        private const val MAX_TV_CODE_RENEWALS = 3
     }
 
     private val _loginState = MutableStateFlow<UIState<Unit>>(UIState.Loading)
@@ -42,49 +45,64 @@ class LoginViewModel @Inject constructor(
     private val _tvCode = MutableStateFlow<LoginCodeGenerate?>(null)
     val tvCode: StateFlow<LoginCodeGenerate?> = _tvCode.asStateFlow()
 
-    private var pollingJob: Job? = null
+    // true si hay que mostrar "Pedir nuevo código": agotadas las renovaciones o error al generarlo
+    private val _tvCodeExpired = MutableStateFlow(false)
+    val tvCodeExpired: StateFlow<Boolean> = _tvCodeExpired.asStateFlow()
+
+    private var tvCodeJob: Job? = null
 
     fun setIdleState() {
         _loginState.update { UIState.Idle }
     }
 
-    fun generateTvCode() {
-        viewModelScope.launch {
-            val result = generateLoginCodeUseCase()
-            result.onSuccess { data ->
+    /**
+     * Genera un código de TV y espera a que se autentique desde la app móvil. Al caducar se
+     * renueva solo hasta [MAX_TV_CODE_RENEWALS] veces; después, o si falla al generarlo, se
+     * marca [tvCodeExpired] para que el usuario pida uno nuevo (que vuelve a llamar aquí).
+     */
+    fun startTvCodeLogin() {
+        tvCodeJob?.cancel()
+        tvCodeJob = viewModelScope.launch {
+            _tvCodeExpired.value = false
+            repeat(MAX_TV_CODE_RENEWALS + 1) {
+                val data = generateLoginCodeUseCase().getOrElse { error ->
+                    logger.error(TAG, "Error generating TV code: $error")
+                    _tvCodeExpired.value = true
+                    return@launch
+                }
                 _tvCode.value = data
-                startPollingTvCode(data.code, data.pollingInterval)
-            }.onFailure { error ->
-                logger.error(TAG, "Error generating TV code: $error")
+                val loggedIn = withTimeoutOrNull(data.expiresIn.secondsToMiilliseconds()) {
+                    pollTvCodeUntilDone(data)
+                } ?: false
+                if (loggedIn) return@launch
+                logger.debug(TAG, "TV code expired")
             }
+            _tvCodeExpired.value = true
         }
     }
 
-    private fun startPollingTvCode(code: String, intervalSeconds: Int) {
-        pollingJob?.cancel()
-        pollingJob = viewModelScope.launch {
-            while (isActive) {
-                delay(intervalSeconds.secondsToMiilliseconds())
-                pollLoginCodeStatusUseCase(code)
-                    .onSuccess { status ->
-                        if (status.data != null) {
-                            logger.debug(TAG, "TV code login successful")
-                            pollingJob?.cancel()
-                            _loginState.update { UIState.Success(Unit) }
-                        } else if (status.result == "EXPIRED") {
-                            logger.debug(TAG, "TV code expired from server")
-                            pollingJob?.cancel()
-                        }
-                    }.onFailure { error ->
-                        logger.error(TAG, "Error polling TV code status: $error")
-                    }
+    /** Devuelve true si se ha autenticado con el código y false si el servidor lo da por caducado. */
+    private suspend fun pollTvCodeUntilDone(data: LoginCodeGenerate): Boolean {
+        while (true) {
+            delay(data.pollingInterval.secondsToMiilliseconds())
+            val status = pollLoginCodeStatusUseCase(data.code)
+                .onFailure { error -> logger.error(TAG, "Error polling TV code status: $error") }
+                .getOrNull() ?: continue
+            if (status.data != null) {
+                logger.debug(TAG, "TV code login successful")
+                _loginState.update { UIState.Success(Unit) }
+                return true
+            }
+            if (status.result == "EXPIRED") {
+                logger.debug(TAG, "TV code expired from server")
+                return false
             }
         }
     }
 
     fun cancelTvCodePolling() {
         logger.debug(TAG, "Cancelling TV code polling")
-        pollingJob?.cancel()
+        tvCodeJob?.cancel()
     }
 
     fun trytoAutoLogin() {

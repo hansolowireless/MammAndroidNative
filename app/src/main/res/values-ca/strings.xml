@@ -16,10 +16,13 @@
     <string name="logout">Tancar sessió</string>
     <string name="forgot_password">Has oblidat la contrasenya?</string>
     <string name="tv_code">Codi TV</string>
-    <string name="tv_code_instructions">Accedeix amb l\'aplicació mòbil a la secció "Quant a" i introdueix aquest codi.</string>
+    <string name="tv_code_instructions">Accedeix amb l\'aplicació mòbil a la secció \"Quant a\" i introdueix aquest codi.</string>
     <string name="tv_code_expiration">El codi caducarà d\'aquí a %d segons.</string>
     <string name="tv_code_expired">El codi ha caducat</string>
     <string name="request_new_code">Sol·licitar un codi nou</string>
+    <string name="login_with_account">Entra amb el teu compte</string>
+    <string name="login_with_mobile">O entra des del mòbil</string>
+    <string name="login_or">o</string>
     <string name="auth_tv_code_button">Autenticar dispositiu TV</string>
     <string name="auth_tv_code_dialog_title">Autenticar TV</string>
     <string name="auth_tv_code_dialog_message">Introdueix el codi que mostra la TV.</string>
