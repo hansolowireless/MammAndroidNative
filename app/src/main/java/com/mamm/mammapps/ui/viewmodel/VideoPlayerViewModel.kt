@@ -23,7 +23,6 @@ import com.mamm.mammapps.data.model.player.customdatasourcefactory.TokenRejected
 import com.mamm.mammapps.domain.model.exception.SessionException
 import com.mamm.mammapps.domain.model.player.Ticker
 import com.mamm.mammapps.domain.usecases.FindLiveEventOnChannelUseCase
-import com.mamm.mammapps.domain.usecases.logout.LogoutUseCase
 import com.mamm.mammapps.domain.usecases.player.GetDRMUrlUseCase
 import com.mamm.mammapps.domain.usecases.player.GetJwTokenUseCase
 import com.mamm.mammapps.domain.usecases.player.GetPlayableUrlUseCase
@@ -89,7 +88,6 @@ class VideoPlayerViewModel @Inject constructor(
     private val observeChannelTickerUseCase: ObserveChannelTickerUseCase,
     private val savePlayProgressUseCase: SavePlayProgressUseCase,
     private val getPlayProgressUseCase: GetPlayProgressUseCaseSync,
-    private val logoutUseCase: LogoutUseCase,
     private val adsManager: AdsManager,
     private val heartbeatTracker: HeartbeatTracker,
     private val qosReporter: QosReporter,
@@ -412,11 +410,11 @@ class VideoPlayerViewModel @Inject constructor(
     }
 
     /**
-     * Error al obtener las URLs de reproducción (CLM/DRM). Los errores de sesión siguen
-     * el flujo de sesión expirada; el resto muestran el overlay de error de carga.
+     * Error al obtener las URLs de reproducción (CLM/DRM). Los 401/403 siguen el flujo de
+     * sesión expirada; el resto (incluidos 5xx del servidor) muestran el overlay de error de carga.
      */
     private suspend fun handleLoadError(exception: Throwable?) {
-        if (exception is SessionException) {
+        if (exception is SessionException.Unauthorized) {
             handleSessionExpired(exception)
         } else {
             logger.error(TAG, "handleLoadError - ${exception?.message}")
@@ -447,15 +445,21 @@ class VideoPlayerViewModel @Inject constructor(
         retryJob = viewModelScope.launch { preparePlayerForRetry() }
     }
 
+    /**
+     * Solo un 401/403 (que AuthInterceptor no ha podido resolver renovando el token) da la sesión
+     * por expirada; cualquier otro error, p. ej. un 5xx con el IDM caído, se ignora.
+     * Aun así no se borran credenciales ni refresh token: tras el diálogo se va al login, cuyo
+     * autologin recupera la sesión si era un falso positivo (p. ej. el refresh falló porque el IDM
+     * estaba caído). Si no lo consigue, el usuario entra a mano y login() ya limpia la sesión.
+     */
     private suspend fun handleSessionExpired(exception: Throwable) {
         withContext(Dispatchers.Main) {
-            if (exception is SessionException) {
+            if (exception is SessionException.Unauthorized) {
                 _playerState.update { PlayerUIState.Session }
                 releaseVariables()
-                logoutUseCase.invoke()
             }
             else {
-                logger.warn(TAG, "handleSessionExpired - Error in pushSession or CLM request, but was not unauthorized: ${exception.message}")
+                logger.warn(TAG, "handleSessionExpired - Error in pushSession or CLM request, but was not unauthorized, keeping session: ${exception.message}")
             }
         }
     }

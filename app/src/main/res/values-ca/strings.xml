@@ -121,6 +121,7 @@
     <string name="error_subscription_in_process">La teva subscripció està en procés. Consulta amb el teu operador</string>
     <string name="error_content_generic">No hi ha contingut per mostrar</string>
     <string name="error_invalid_credentials">Nom d\'usuari o contrasenya no vàlids</string>
+    <string name="error_login_failed">No s\'ha pogut iniciar la sessió. Comprova la connexió i torna-ho a provar.</string>
     <string name="error_memories_no_content">Encara no tens cap record carregat al teu compte!\n\nAccedeix amb el teu usuari a misrecuerdos.masmediatv.es per carregar els vídeos i les fotos que vulguis emmagatzemar i veure en streaming. Des d\'allà podràs convertir-los a format de vídeo en streaming, per veure\'ls quan vulguis des de qualsevol dispositiu a través de l\'App +MEDIA\n\nDemana més informació sobre aquest servei al teu operador i comença ja a gaudir i a compartir els teus records preferits!</string>
     <string name="error_session_expired">La teva sessió ha caducat. Has de tornar a iniciar sessió</string>
     <string name="ok">Ok</string>

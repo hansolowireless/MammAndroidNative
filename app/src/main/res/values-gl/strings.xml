@@ -121,6 +121,7 @@
     <string name="error_subscription_in_process">A túa subscrición está en proceso. Consulta co teu operador</string>
     <string name="error_content_generic">Non hai contido para amosar</string>
     <string name="error_invalid_credentials">Nome de usuario ou contrasinal non válidos</string>
+    <string name="error_login_failed">Non se puido iniciar sesión. Comproba a túa conexión e téntao de novo.</string>
     <string name="error_memories_no_content">Aínda non tes ningún recordo cargado na túa conta!\n\nAccede co teu usuario a misrecuerdos.masmediatv.es para cargar os vídeos e fotos que desexes almacenar e ver por streaming. Desde alí poderás convertelos a formato de vídeo en streaming, para velos cando queiras desde calquera dispositivo a través da App +MEDIA\n\nPide máis información sobre este servizo ao teu operador e comeza xa a gozar e a compartir os teus recordos favoritos!</string>
     <string name="error_session_expired">A túa sesión caducou. Debes iniciar sesión de novo</string>
     <string name="ok">Ok</string>
