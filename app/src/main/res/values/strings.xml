@@ -17,10 +17,13 @@
     <string name="logout">Cerrar sesión</string>
     <string name="forgot_password">¿Olvidaste tu contraseña?</string>
     <string name="tv_code">Código TV</string>
-    <string name="tv_code_instructions">Accede con tu aplicación móvil a la sección "Acerca de" e introduce este código.</string>
+    <string name="tv_code_instructions">Accede con tu aplicación móvil a la sección \"Acerca de\" e introduce este código.</string>
     <string name="tv_code_expiration">El código expirará en %d segundos.</string>
     <string name="tv_code_expired">El código ha expirado</string>
     <string name="request_new_code">Solicitar nuevo código</string>
+    <string name="login_with_account">Entra con tu cuenta</string>
+    <string name="login_with_mobile">O entra desde el móvil</string>
+    <string name="login_or">o</string>
     <string name="auth_tv_code_button">Autenticar dispositivo TV</string>
     <string name="auth_tv_code_dialog_title">Autenticar TV</string>
     <string name="auth_tv_code_dialog_message">Inserta el código que muestra la TV.</string>

@@ -20,6 +20,9 @@
     <string name="tv_code_expiration">The code will expire in %d seconds.</string>
     <string name="tv_code_expired">The code has expired</string>
     <string name="request_new_code">Request a new code</string>
+    <string name="login_with_account">Sign in with your account</string>
+    <string name="login_with_mobile">Or sign in from your phone</string>
+    <string name="login_or">or</string>
     <string name="auth_tv_code_button">Authenticate TV device</string>
     <string name="auth_tv_code_dialog_title">Authenticate TV</string>
     <string name="auth_tv_code_dialog_message">Enter the code shown on the TV.</string>

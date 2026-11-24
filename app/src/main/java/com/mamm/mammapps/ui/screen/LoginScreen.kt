@@ -1,14 +1,21 @@
 package com.mamm.mammapps.ui.screen
 
-import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mamm.mammapps.R
@@ -29,7 +36,7 @@ fun LoginScreen(
 ) {
     val loginState by viewModel.loginState.collectAsStateWithLifecycle()
     val loginCode by viewModel.tvCode.collectAsStateWithLifecycle()
-    val context = LocalContext.current
+    val tvCodeExpired by viewModel.tvCodeExpired.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
         if (enableAutologin) {
@@ -45,45 +52,53 @@ fun LoginScreen(
         }
     }
 
-    LaunchedEffect(loginState) {
-        when (val state = loginState) {
-            is UIState.Error -> {
-                state.throwable?.let {
-                    Toast.makeText(
-                        context,
-                        // Errores de red/SSL no son LoginException: mensaje de login fallido,
-                        // no el genérico de "no hay contenido"
-                        context.getString((it as? LoginException)?.toResId() ?: R.string.error_login_failed),
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
+    // Se muestra el formulario cuando el autologin no ha entrado; desde entonces se mantiene
+    // aunque se esté validando, para no perder lo escrito ni el código de TV
+    var formShown by remember { mutableStateOf(false) }
+    if (!formShown && (loginState is UIState.Idle || loginState is UIState.Error)) formShown = true
+    val isLoading = loginState is UIState.Loading || loginState is UIState.Success<*>
 
-            else -> {}
-        }
+    // Errores de red/SSL no son LoginException: mensaje de login fallido,
+    // no el genérico de "no hay contenido"
+    val errorMessage = (loginState as? UIState.Error)?.throwable?.let {
+        stringResource((it as? LoginException)?.toResId() ?: R.string.error_login_failed)
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        when (loginState) {
-            is UIState.Success<*>,
-            is UIState.Loading -> {
-                LoadingSpinner(modifier = Modifier.align(Alignment.Center))
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            // Mientras valida, el mando no actúa sobre el formulario (salvo Atrás)
+            .onPreviewKeyEvent { isLoading && it.key != Key.Back }
+    ) {
+        if (!formShown) {
+            LoadingSpinner(modifier = Modifier.align(Alignment.Center))
+        } else {
+            if (LocalIsTV.current) {
+                LoginTV(
+                    tvCodeData = loginCode,
+                    tvCodeExpired = tvCodeExpired,
+                    errorMessage = errorMessage,
+                    onLogin = { email, password -> viewModel.login(email, password) },
+                    onRequestTvCode = {
+                        viewModel.startTvCodeLogin()
+                    },
+                    onCancelCodePoll = {
+                        viewModel.cancelTvCodePolling()
+                    }
+                )
+            } else {
+                LoginMobile(
+                    errorMessage = errorMessage,
+                    onLogin = { email, password -> viewModel.login(email, password) }
+                )
             }
-
-            else -> {
-                if (LocalIsTV.current) {
-                    LoginTV(
-                        tvCodeData = loginCode,
-                        onLogin = { email, password -> viewModel.login(email, password) },
-                        onTvCodeTabSelected = {
-                            viewModel.generateTvCode()
-                        },
-                        onCancelCodePoll = {
-                            viewModel.cancelTvCodePolling()
-                        }
-                    )
-                } else {
-                    LoginMobile(onLogin = { email, password -> viewModel.login(email, password) })
+            if (isLoading) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = 0.6f))
+                ) {
+                    LoadingSpinner(modifier = Modifier.align(Alignment.Center))
                 }
             }
         }
