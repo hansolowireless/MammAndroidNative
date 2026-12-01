@@ -92,6 +92,16 @@ class SharedPreferencesManager @Inject constructor(
         }
     }
 
+    // Borrar solo la contraseña (la ha rechazado el IDM): se conserva el usuario para el login
+    fun clearPassword() {
+        try {
+            sharedPrefs.edit { remove(KEY_PASSWORD) }
+            logger.info(TAG, "Password cleared successfully")
+        } catch (e: Exception) {
+            logger.error(TAG, "Failed to clear password: ${e.message}")
+        }
+    }
+
     // Obtener ambas como par
     fun getCredentials(): Pair<String?, String?> {
         return try {

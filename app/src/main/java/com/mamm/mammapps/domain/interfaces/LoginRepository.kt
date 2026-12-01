@@ -10,6 +10,8 @@ interface LoginRepository {
     suspend fun autoLogin(): Result<Unit>
     suspend fun login(username: String, password: String): Result<Unit>
     fun getOperatorLogoUrl() : Result<String>
+    fun getAccountUrl(): String
+    fun getSavedUsername(): String?
     fun setShowBrandedContentMenus(show: Boolean)
     fun getShowBrandedContentMenus(): Result<Boolean>
     fun getUserIsHoreca() : Result<Boolean>

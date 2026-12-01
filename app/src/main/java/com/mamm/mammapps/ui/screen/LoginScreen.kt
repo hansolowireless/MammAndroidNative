@@ -37,6 +37,7 @@ fun LoginScreen(
     val loginState by viewModel.loginState.collectAsStateWithLifecycle()
     val loginCode by viewModel.tvCode.collectAsStateWithLifecycle()
     val tvCodeExpired by viewModel.tvCodeExpired.collectAsStateWithLifecycle()
+    val savedUsername by viewModel.savedUsername.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
         if (enableAutologin) {
@@ -78,6 +79,8 @@ fun LoginScreen(
                     tvCodeData = loginCode,
                     tvCodeExpired = tvCodeExpired,
                     errorMessage = errorMessage,
+                    accountUrl = viewModel.accountUrl,
+                    initialEmail = savedUsername.orEmpty(),
                     onLogin = { email, password -> viewModel.login(email, password) },
                     onRequestTvCode = {
                         viewModel.startTvCodeLogin()
@@ -89,6 +92,8 @@ fun LoginScreen(
             } else {
                 LoginMobile(
                     errorMessage = errorMessage,
+                    accountUrl = viewModel.accountUrl,
+                    initialEmail = savedUsername.orEmpty(),
                     onLogin = { email, password -> viewModel.login(email, password) }
                 )
             }

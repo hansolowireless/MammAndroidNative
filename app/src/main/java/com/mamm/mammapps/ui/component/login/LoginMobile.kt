@@ -15,18 +15,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.mamm.mammapps.R
 import com.mamm.mammapps.ui.theme.Dimensions
-import com.mamm.mammapps.ui.theme.TextPrimary
 
 @Composable
 fun LoginMobile(
     modifier: Modifier = Modifier,
     errorMessage: String? = null,
+    accountUrl: String,
+    initialEmail: String = "",
     onLogin: (String, String) -> Unit
 ) {
     Column(
@@ -52,14 +50,11 @@ fun LoginMobile(
         LoginForm(
             onLogin = { email, password -> onLogin(email, password) },
             showInitialText = false,
-            errorMessage = errorMessage
+            errorMessage = errorMessage,
+            initialEmail = initialEmail
         )
         Spacer(modifier = Modifier.height(40.dp))
-        Text(
-            text = stringResource(R.string.forgot_password),
-            style = MaterialTheme.typography.bodyLarge,
-            color = TextPrimary
-        )
+        ForgotPasswordLink(url = accountUrl)
         Spacer(modifier = Modifier.height(80.dp))
     }
 }
