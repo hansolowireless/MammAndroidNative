@@ -15,6 +15,8 @@
     <string name="login">Sign in</string>
     <string name="logout">Sign out</string>
     <string name="forgot_password">Forgot your password?</string>
+    <string name="forgot_password_scan_qr">Scan this code with your phone to change your password.</string>
+    <string name="forgot_password_open_web">To change your password, go to this address in a browser:</string>
     <string name="tv_code">TV code</string>
     <string name="tv_code_instructions">Open the \"About\" section in your mobile app and enter this code.</string>
     <string name="tv_code_expiration">The code will expire in %d seconds.</string>

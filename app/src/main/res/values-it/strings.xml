@@ -28,6 +28,8 @@
     <string name="login">Accedi</string>
     <string name="logout">Disconnetti</string>
     <string name="forgot_password">Hai dimenticato la password?</string>
+    <string name="forgot_password_scan_qr">Scansiona questo codice con il cellulare per cambiare la password.</string>
+    <string name="forgot_password_open_web">Per cambiare la password, vai a questo indirizzo da un browser:</string>
     <!--endregion Login-->
 
     <!--region Home-->

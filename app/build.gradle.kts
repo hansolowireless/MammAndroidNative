@@ -27,6 +27,7 @@ fun configureCustomFlavor(
     metricsUrl: String,
     searchUrl: String,
     passwordUrl: String,
+    accountUrl: String,
     staticServiceUrl: String,
     dynamicUrls: Boolean,
     operatorNameDRM: String,
@@ -46,6 +47,8 @@ fun configureCustomFlavor(
         buildConfigField("String", "METRICS_URL", "\"$metricsUrl\"")
         buildConfigField("String", "SEARCH_URL", "\"$searchUrl\"")
         buildConfigField("String", "PASSWORD_REC_URL", "\"$passwordUrl\"")
+        // Web de cuenta del cliente: "He olvidado mi contraseña" / "Cambiar contraseña" se abren aquí
+        buildConfigField("String", "ACCOUNT_URL", "\"$accountUrl\"")
         buildConfigField("String", "STATIC_SERVICE_URL", "\"$staticServiceUrl\"")
         buildConfigField("boolean", "DYNAMIC_URLS", "$dynamicUrls")
         buildConfigField("String", "OPERATORNAME_DRM", "\"$operatorNameDRM\"")
@@ -71,6 +74,8 @@ fun configureFlavorWithMasmediaUrls(
     metricsUrl: String = "https://metrics.service.openstream.es/",
     searchUrl: String = "https://indexsrv-masmediatv.service.openstream.es/",
     passwordUrl: String = "https://gestionclientes.masmediatv.es/masmediatv_mngr/",
+    // Web de cuenta del operador (recuperar contraseña): obligatoria, cada operador tiene la suya
+    accountUrl: String,
     staticServiceUrl: String = "https://static.masmediatv.com/",
     signingConfig: ApkSigningConfig? = null
 ) {
@@ -88,6 +93,7 @@ fun configureFlavorWithMasmediaUrls(
         metricsUrl = metricsUrl,
         searchUrl = searchUrl,
         passwordUrl = passwordUrl,
+        accountUrl = accountUrl,
         staticServiceUrl = staticServiceUrl,
         dynamicUrls = true,
         operatorNameDRM = "masmediatv",
@@ -190,6 +196,7 @@ android {
         configureFlavorWithMasmediaUrls(
             flavors = this,
             name = "masmedia",
+            accountUrl = "https://micuenta.masmediatv.es/",
             appId = "masmedia.openstream.com",
             icon = "@mipmap/ic_launcher_masmedia",
             iconMobile = "@mipmap/ic_launcher_masmedia",
@@ -201,6 +208,7 @@ android {
         configureFlavorWithMasmediaUrls(
             flavors = this,
             name = "fibrazo",
+            accountUrl = "https://fibrazo.masmediatv.es/",
             appId = "app.fibrazo.com",
             icon = "@mipmap/ic_launcher_fibrazo",
             iconMobile = "@mipmap/ic_launcher_fibrazo",
@@ -214,6 +222,7 @@ android {
         configureFlavorWithMasmediaUrls(
             flavors = this,
             name = "tvhotel",
+            accountUrl = "https://tvhotel.masmediatv.es/",
             appId = "tvhotel.openstream.com",
             icon = "@mipmap/ic_launcher_tvhotel",
             iconMobile = "@mipmap/ic_launcher_tvhotel",
@@ -225,6 +234,7 @@ android {
         configureFlavorWithMasmediaUrls(
             flavors = this,
             name = "fanplaytv",
+            accountUrl = "https://fanplay.masmediatv.es/",
             appId = "fanplaytv.openstream.com",
             icon = "@mipmap/ic_launcher_fanplaytv",
             iconMobile = "@mipmap/ic_launcher_fanplaytv",
@@ -236,6 +246,7 @@ android {
         configureFlavorWithMasmediaUrls(
             flavors = this,
             name = "chevere",
+            accountUrl = "https://chevere.masmediatv.es/",
             appId = "darna.openstream.com",
             icon = "@mipmap/ic_launcher_chevere",
             iconMobile = "@mipmap/ic_launcher_chevere",
@@ -258,6 +269,7 @@ android {
             metricsUrl = "https://metrics.service.openstream.es/",
             searchUrl = "https://indexsrv-openstream.service.openstream.es/",
             passwordUrl = "https://gestionclientes.openstream.es/openstream_mngr/",
+            accountUrl = "https://micuenta.eligetv.com/",
             staticServiceUrl = "https://static.masmediatv.com/",
             dynamicUrls = false,
             operatorNameDRM = "openstream",
@@ -302,6 +314,7 @@ dependencies {
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.androidx.security.crypto)
     implementation(libs.coil.compose)
+    implementation(libs.zxing.core)
     implementation(libs.bundles.android.tv)
     implementation(libs.bundles.video.player)
     coreLibraryDesugaring(libs.desugar.jdk.libs)

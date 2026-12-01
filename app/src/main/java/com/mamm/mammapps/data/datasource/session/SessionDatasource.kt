@@ -93,6 +93,10 @@ class SessionDatasource @Inject constructor(
         return sharedPreferencesManager.getCredentials()
     }
 
+    fun clearPassword() {
+        sharedPreferencesManager.clearPassword()
+    }
+
     /*
     * Actualiza el token de sesión (refresh) y el access
     */

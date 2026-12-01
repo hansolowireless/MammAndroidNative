@@ -1,25 +1,15 @@
 package com.mamm.mammapps.ui.extension
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onKeyEvent
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.DataSource
@@ -41,48 +31,6 @@ import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Date
-import kotlin.math.pow
-
-fun Modifier.glow(
-    enabled: Boolean = true,
-    color: Color = Color.White,
-    alpha: Float = 0.8f,
-    cornerRadius: Dp = 10.dp,
-    glowRadius: Dp = 24.dp,
-    layers: Int = 25 // más capas = transición más suave
-) = this.drawBehind {
-    if (enabled && alpha > 0f) {
-        val cornerRadiusPx = cornerRadius.toPx()
-        val glowColor = color
-        val glowRadiusPx = glowRadius.toPx()
-
-        for (i in 1..layers) {
-            // radio con un incremento progresivo no lineal (curva suave)
-            val t = i / layers.toFloat()
-            val radius = t * glowRadiusPx
-            val decay = (1f - t).pow(2.8f) // curva de caída más suave
-            val layerAlpha = alpha * decay * 0.8f // atenúa el centro un poco
-
-            drawRoundRect(
-                color = glowColor.copy(alpha = layerAlpha),
-                topLeft = Offset(-radius, -radius),
-                size = Size(size.width + radius * 2, size.height + radius * 2),
-                cornerRadius = CornerRadius(cornerRadiusPx + radius)
-            )
-        }
-    }
-}
-
-fun Modifier.onTap(onTap: () -> Unit): Modifier {
-    return this.onKeyEvent { keyEvent ->
-        if (keyEvent.key == Key.DirectionCenter && keyEvent.type == KeyEventType.KeyDown) {
-            onTap()
-            true
-        } else {
-            false
-        }
-    }
-}
 
 fun ImageView.loadWatermarkOrHide(watermarkInfo: WatermarkInfo) {
     if (watermarkInfo.url.isNullOrEmpty()) {
@@ -224,4 +172,12 @@ fun Int?.bitsToMegabits(): Double {
 
 fun Double.formatMbps(): String {
     return String.format(java.util.Locale.US, "%.2f", this)
+}
+
+/** Abre [url] en el navegador. Devuelve false si no hay ninguna app que pueda abrirla. */
+fun Context.openInBrowser(url: String): Boolean = try {
+    startActivity(Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    true
+} catch (e: ActivityNotFoundException) {
+    false
 }

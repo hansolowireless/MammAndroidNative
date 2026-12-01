@@ -5,11 +5,11 @@ import com.mamm.mammapps.data.datasource.remote.RemoteDatasource
 import com.mamm.mammapps.data.logger.Logger
 import com.mamm.mammapps.data.mapper.toDomain
 import com.mamm.mammapps.data.config.Config
-import com.mamm.mammapps.data.model.login.LocatorResponse
 import com.mamm.mammapps.data.model.login.LoginResponse
 import com.mamm.mammapps.data.model.session.RefreshTokenRequest
 import com.mamm.mammapps.data.datasource.session.SessionDatasource
 import com.mamm.mammapps.domain.interfaces.LoginRepository
+import com.mamm.mammapps.domain.model.exception.LoginException
 import com.mamm.mammapps.domain.model.loginwithcode.LocatorOrigin
 import com.mamm.mammapps.domain.model.loginwithcode.LoginCodeGenerate
 import com.mamm.mammapps.domain.model.loginwithcode.LoginCodeStatus
@@ -97,7 +97,15 @@ class LoginRepositoryImpl @Inject constructor(
                 throw IllegalStateException("No valid refresh token or stored credentials")
             }
             
-            val response = remoteDataSource.login(username, password)
+            val response = try {
+                remoteDataSource.login(username, password)
+            } catch (e: LoginException.InvalidCredentials) {
+                // La contraseña guardada ya no vale (p. ej. la ha cambiado en la web): se borra
+                // para no reintentar con ella en cada arranque. El usuario se conserva para el login
+                logger.debug(TAG, "autoLogin - contraseña guardada rechazada, se borra")
+                sessionDataSource.clearPassword()
+                throw e
+            }
             response.data?.let {
                 clearCaches()
                 sessionDataSource.saveUserCredentials(
@@ -106,12 +114,6 @@ class LoginRepositoryImpl @Inject constructor(
                     loginData = it
                 )
             } ?: throw IllegalStateException("login response data is null")
-        }
-    }
-
-    suspend fun checkLocator(username: String): Result<LocatorResponse> {
-        return runCatching {
-            remoteDataSource.checkLocator(username)
         }
     }
 
@@ -154,6 +156,13 @@ class LoginRepositoryImpl @Inject constructor(
             remoteDataSource.getOperatorLogoUrl() ?: throw IllegalStateException("Operator logo URL is null")
         }
     }
+
+    // Web de cuenta del cliente (recuperar/cambiar contraseña), fija por flavor
+    override fun getAccountUrl(): String = Config.accountUrl
+
+    // Último usuario con el que se entró (se borra al cerrar sesión desde la app)
+    override fun getSavedUsername(): String? =
+        sessionDataSource.getUserCredentials().first?.takeIf { it.isNotBlank() }
 
     override fun clearCaches() : Result<Unit> {
         return runCatching {

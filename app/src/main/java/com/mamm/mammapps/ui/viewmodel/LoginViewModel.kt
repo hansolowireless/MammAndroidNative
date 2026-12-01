@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mamm.mammapps.data.logger.Logger
 import com.mamm.mammapps.domain.usecases.login.AutoLoginUseCase
+import com.mamm.mammapps.domain.usecases.login.GetAccountUrlUseCase
+import com.mamm.mammapps.domain.usecases.login.GetSavedUsernameUseCase
 import com.mamm.mammapps.domain.usecases.login.GenerateLoginCodeUseCase
 import com.mamm.mammapps.domain.usecases.login.LoginUseCase
 import com.mamm.mammapps.domain.usecases.login.PollLoginCodeStatusUseCase
@@ -29,7 +31,9 @@ class LoginViewModel @Inject constructor(
     private val generateLoginCodeUseCase: GenerateLoginCodeUseCase,
     private val pollLoginCodeStatusUseCase: PollLoginCodeStatusUseCase,
     private val logoutUseCase: LogoutUseCase,
-    private val logger: Logger
+    private val logger: Logger,
+    private val getSavedUsernameUseCase: GetSavedUsernameUseCase,
+    getAccountUrlUseCase: GetAccountUrlUseCase
 ) : ViewModel() {
 
     companion object {
@@ -51,6 +55,14 @@ class LoginViewModel @Inject constructor(
 
     private var tvCodeJob: Job? = null
 
+    // Web donde el cliente recupera la contraseña ("¿Olvidaste tu contraseña?")
+    val accountUrl: String = getAccountUrlUseCase()
+
+    // Usuario con el que rellenar el formulario cuando no se ha podido entrar solo
+    private val _savedUsername = MutableStateFlow<String?>(null)
+    val savedUsername: StateFlow<String?> = _savedUsername.asStateFlow()
+
+    // "Cambiar usuario": formulario vacío, se va a entrar con otro usuario (no se rellena el guardado)
     fun setIdleState() {
         _loginState.update { UIState.Idle }
     }
@@ -117,6 +129,8 @@ class LoginViewModel @Inject constructor(
                     _loginState.update { UIState.Success(data) }
                 },
                 onFailure = {
+                    // Antes de mostrar el formulario, para que salga ya con el usuario escrito
+                    _savedUsername.update { getSavedUsernameUseCase() }
                     _loginState.update { UIState.Idle }
                 }
             )

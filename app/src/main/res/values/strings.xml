@@ -16,6 +16,8 @@
     <string name="login">Iniciar sesión</string>
     <string name="logout">Cerrar sesión</string>
     <string name="forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="forgot_password_scan_qr">Escanea este código con el móvil para cambiar tu contraseña.</string>
+    <string name="forgot_password_open_web">Para cambiar tu contraseña, entra en esta dirección desde un navegador:</string>
     <string name="tv_code">Código TV</string>
     <string name="tv_code_instructions">Accede con tu aplicación móvil a la sección \"Acerca de\" e introduce este código.</string>
     <string name="tv_code_expiration">El código expirará en %d segundos.</string>

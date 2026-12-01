@@ -53,6 +53,8 @@ fun LoginTV(
     tvCodeData: LoginCodeGenerate? = null,
     tvCodeExpired: Boolean = false,
     errorMessage: String? = null,
+    accountUrl: String,
+    initialEmail: String = "",
     onLogin: (String, String) -> Unit,
     onRequestTvCode: () -> Unit,
     onCancelCodePoll: () -> Unit
@@ -88,7 +90,13 @@ fun LoginTV(
         ) {
             Column(modifier = Modifier.weight(1.2f)) {
                 LoginOptionTitle(stringResource(id = R.string.login_with_account))
-                LoginForm(onLogin = onLogin, showInitialText = false, errorMessage = errorMessage)
+                LoginForm(
+                    onLogin = onLogin,
+                    showInitialText = false,
+                    errorMessage = errorMessage,
+                    initialEmail = initialEmail
+                )
+                ForgotPasswordLink(url = accountUrl, modifier = Modifier.padding(top = 16.dp))
             }
 
             OrDivider(modifier = Modifier.padding(horizontal = ColumnSpacing))

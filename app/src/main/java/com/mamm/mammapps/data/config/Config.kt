@@ -22,6 +22,9 @@ object Config {
     val metricsUrl: String get() = BuildConfig.METRICS_URL
     val staticServiceUrl: String get() = BuildConfig.STATIC_SERVICE_URL
 
+    // Web de cuenta del cliente (recuperar/cambiar contraseña). No es la API de PASSWORD_REC_URL
+    val accountUrl: String get() = BuildConfig.ACCOUNT_URL
+
     val shouldUseDynamicUrls: Boolean get() = BuildConfig.DYNAMIC_URLS
 
     val baseUrl: String
