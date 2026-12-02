@@ -9,8 +9,13 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Qualifier
+import javax.inject.Singleton
 
 // DeviceQualifiers.kt
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class IsTVQualifier
+
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class DeviceTypeQualifier
@@ -31,10 +36,16 @@ annotation class DeviceModelQualifier
 @InstallIn(SingletonComponent::class)
 object DeviceModule {
 
+    // Único sitio que decide si es TV: el tipo de dispositivo no cambia durante la ejecución
+    @Provides
+    @Singleton
+    @IsTVQualifier
+    fun provideIsTV(@ApplicationContext context: Context): Boolean = isAndroidTV(context)
+
     @Provides
     @DeviceTypeQualifier
-    fun provideDeviceType(@ApplicationContext context: Context): String {
-        return if (isAndroidTV(context)) "504" else "154"
+    fun provideDeviceType(@IsTVQualifier isTV: Boolean): String {
+        return if (isTV) "504" else "154"
     }
 
     @Provides

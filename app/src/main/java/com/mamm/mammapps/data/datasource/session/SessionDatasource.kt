@@ -104,6 +104,11 @@ class SessionDatasource @Inject constructor(
         startNewSession(newLoginData)
     }
 
+    /** Guarda el PIN parental nuevo, que es contra el que se validan los contenidos protegidos. */
+    fun updatePinParental(pin: String) {
+        loginData?.let { startNewSession(it.copy(pinparental = pin)) }
+    }
+
     fun isHoreca(): Boolean {
         val horecaIds = listOf(226, 225, 206, 224)
         return availablePackages.any { it in horecaIds }

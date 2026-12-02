@@ -21,6 +21,7 @@ enum class AppRoute {
     MEMORIES,
     SPORTSCALENDAR,
     ABOUT,
+    PARENTAL_PIN,
     PLAYER,
     DETAIL,
     EXPANDCATEGORY,
@@ -49,6 +50,10 @@ enum class AppRoute {
     val route: String
         get() = name.lowercase()
 
+    /** Entradas del menú que no se muestran en TV. */
+    val isMobileOnly: Boolean
+        get() = this == PARENTAL_PIN
+
     @StringRes
     fun getResId(): Int {
         return when (this) {
@@ -68,6 +73,7 @@ enum class AppRoute {
             KIDS -> R.string.nav_kids
             SEARCH -> R.string.nav_search
             ABOUT -> R.string.nav_diagnostics
+            PARENTAL_PIN -> R.string.nav_parental_pin
             LOGOUT -> R.string.nav_change_user
             EXIT -> R.string.nav_exit
             else -> R.string.app_name

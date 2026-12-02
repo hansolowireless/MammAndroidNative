@@ -32,6 +32,7 @@ import com.mamm.mammapps.ui.screen.ExitScreen
 import com.mamm.mammapps.ui.screen.ExpandCategoryScreen
 import com.mamm.mammapps.ui.screen.HomeScreen
 import com.mamm.mammapps.ui.screen.LoginScreen
+import com.mamm.mammapps.ui.screen.ParentalPinScreen
 import com.mamm.mammapps.ui.screen.SearchScreen
 import com.mamm.mammapps.ui.screen.SportsCalendarScreen
 import com.mamm.mammapps.ui.screen.VideoPlayerScreen
@@ -231,6 +232,17 @@ fun NavGraphBuilder.navigationGraph(navController: NavHostController) {
 
     composable(AppRoute.ABOUT.route) {
         AboutScreen()
+    }
+
+    composable(AppRoute.PARENTAL_PIN.route) {
+        ParentalPinScreen(
+            onSessionExpired = {
+                // Sesión no válida: al login (intenta entrar solo y si no, pide credenciales)
+                navController.navigate(AppRoute.LOGIN.route) {
+                    popUpTo(navController.graph.id) { inclusive = true }
+                }
+            }
+        )
     }
 
     composable(AppRoute.LOGOUT.route) {

@@ -5,6 +5,7 @@ import com.mamm.mammapps.data.cache.CacheImpl
 import com.mamm.mammapps.data.datasource.local.LocalDataSource
 import com.mamm.mammapps.data.datasource.local.LocalDataSourceImpl
 import com.mamm.mammapps.data.repository.CustomContentRepositoryImpl
+import com.mamm.mammapps.data.repository.DeviceRepositoryImpl
 import com.mamm.mammapps.data.repository.DiagnosticsRepositoryImpl
 import com.mamm.mammapps.data.datasource.local.EPGLocalDataSource
 import com.mamm.mammapps.data.datasource.local.EPGLocalDataSourceImpl
@@ -14,6 +15,7 @@ import com.mamm.mammapps.data.repository.MammRepositoryImpl
 import com.mamm.mammapps.data.repository.PlaybackRepositoryImpl
 import com.mamm.mammapps.data.repository.TokenRepositoryImpl
 import com.mamm.mammapps.domain.interfaces.CustomContentRepository
+import com.mamm.mammapps.domain.interfaces.DeviceRepository
 import com.mamm.mammapps.domain.interfaces.DiagnosticsRepository
 import com.mamm.mammapps.domain.interfaces.EPGRepository
 import com.mamm.mammapps.domain.interfaces.LoginRepository
@@ -29,6 +31,12 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class DataModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindDeviceRepository(
+        impl: DeviceRepositoryImpl
+    ): DeviceRepository
 
     @Binds
     @Singleton

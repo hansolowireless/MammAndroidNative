@@ -46,6 +46,7 @@ interface MammRepository {
 
     fun shouldRequestPin(): Boolean
     fun validatePin(pin: String): Boolean
+    suspend fun changeParentalPin(pin: String): Result<Unit>
     fun savePinSuccessTimestamp()
 
     fun getSubgenreList() : Result<List<Subgenre>>

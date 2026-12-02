@@ -4,6 +4,7 @@ import com.mamm.mammapps.R
 import com.mamm.mammapps.domain.model.exception.GetHomeContentException
 import com.mamm.mammapps.domain.model.exception.GetMemoriesException
 import com.mamm.mammapps.domain.model.exception.LoginException
+import com.mamm.mammapps.domain.model.exception.SetPinException
 
 fun GetHomeContentException.toResId(): Int {
     return when (this) {
@@ -27,11 +28,24 @@ fun LoginException.toResId(): Int {
     }
 }
 
+fun SetPinException.toResId(): Int {
+    return when (this) {
+        is SetPinException.InvalidFormat -> R.string.parental_pin_error_format
+        is SetPinException.PinMismatch -> R.string.parental_pin_error_mismatch
+        is SetPinException.SessionExpired -> R.string.parental_pin_error_session
+        is SetPinException.TooManyAttempts -> R.string.parental_pin_error_too_many
+        // El 400 no es culpa del usuario (el formato ya se ha comprobado): "sistema" no válido...
+        is SetPinException.InvalidData,
+        is SetPinException.Unavailable -> R.string.parental_pin_error_unavailable
+    }
+}
+
 fun Throwable.toResId(): Int {
     return when (this) {
         is GetHomeContentException -> toResId()
         is LoginException -> toResId()
         is GetMemoriesException -> toResId()
+        is SetPinException -> toResId()
         else -> R.string.error_content_generic
     }
 }

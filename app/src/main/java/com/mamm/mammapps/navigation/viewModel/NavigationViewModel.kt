@@ -2,10 +2,8 @@ package com.mamm.mammapps.navigation.viewModel
 
 import androidx.lifecycle.ViewModel
 import com.mamm.mammapps.data.logger.Logger
-import com.mamm.mammapps.domain.interfaces.LoginRepository
 import com.mamm.mammapps.domain.usecases.login.GetOperatorLogoUseCase
 import com.mamm.mammapps.domain.usecases.navigation.GetMenuItemsUseCase
-import com.mamm.mammapps.navigation.MenuItems
 import com.mamm.mammapps.navigation.model.AppRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,7 +22,7 @@ class NavigationViewModel @Inject constructor(
         private const val TAG = "NavigationViewModel"
     }
 
-    private val _menuItems = MutableStateFlow<List<AppRoute>>(MenuItems.list)
+    private val _menuItems = MutableStateFlow(getMenuItemsUseCase.default())
     val menuItems: StateFlow<List<AppRoute>> = _menuItems.asStateFlow()
 
     private val _operatorLogo = MutableStateFlow<String?>(null)
