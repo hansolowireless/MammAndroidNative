@@ -12,16 +12,22 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.fragment.app.FragmentActivity
+import com.mamm.mammapps.data.di.IsTVQualifier
 import com.mamm.mammapps.navigation.AppNavigation
 import com.mamm.mammapps.ui.component.DeviceProvider
 import com.mamm.mammapps.ui.theme.MammAppsTheme
-import com.mamm.mammapps.util.isAndroidTV
 import com.mamm.mammapps.util.isTablet
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 
 @AndroidEntryPoint
 class MainActivity : FragmentActivity() {
+
+    @Inject
+    @IsTVQualifier
+    @JvmField
+    var isTV: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,7 +39,7 @@ class MainActivity : FragmentActivity() {
         // Establecer la orientación deseada
         // - Móvil: Solo retrato (portrait).
         // - Tablet: Rotación libre según el sensor.
-        requestedOrientation = if (isDeviceTablet || isAndroidTV(this)) {
+        requestedOrientation = if (isDeviceTablet || isTV) {
             ActivityInfo.SCREEN_ORIENTATION_SENSOR
         } else {
             ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
@@ -50,7 +56,7 @@ class MainActivity : FragmentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    DeviceProvider {
+                    DeviceProvider(isTV = isTV) {
                         AppNavigation()
                     }
                 }

@@ -1,8 +1,10 @@
 package com.mamm.mammapps.data.di
 
+import android.app.UiModeManager
 import android.content.Context
+import android.content.res.Configuration
 import android.provider.Settings
-import com.mamm.mammapps.util.isAndroidTV
+import androidx.core.content.ContextCompat
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -40,7 +42,10 @@ object DeviceModule {
     @Provides
     @Singleton
     @IsTVQualifier
-    fun provideIsTV(@ApplicationContext context: Context): Boolean = isAndroidTV(context)
+    fun provideIsTV(@ApplicationContext context: Context): Boolean {
+        val uiModeManager = ContextCompat.getSystemService(context, UiModeManager::class.java)
+        return uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION
+    }
 
     @Provides
     @DeviceTypeQualifier

@@ -1,16 +1,9 @@
 package com.mamm.mammapps.util
 
-import android.app.UiModeManager
 import android.content.Context
-import android.content.res.Configuration
 import android.net.Uri
-import androidx.core.content.ContextCompat
 
 
-fun isAndroidTV(context: Context): Boolean {
-    val uiModeManager = ContextCompat.getSystemService(context, UiModeManager::class.java)
-    return uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION
-}
 
 /**
  * Comprueba si el dispositivo es considerado una tablet.
