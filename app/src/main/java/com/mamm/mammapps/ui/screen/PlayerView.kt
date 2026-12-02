@@ -37,6 +37,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import com.mamm.mammapps.ui.component.LocalIsTV
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
@@ -70,7 +71,6 @@ import com.mamm.mammapps.ui.model.uistate.PlayerUIState
 import com.mamm.mammapps.ui.theme.Dimensions
 import com.mamm.mammapps.ui.theme.PlayerColor
 import com.mamm.mammapps.ui.viewmodel.VideoPlayerViewModel
-import com.mamm.mammapps.util.isAndroidTV
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 
@@ -93,6 +93,7 @@ fun PlayerView(
     val liveEventInfo by viewModel.liveEventInfo.collectAsStateWithLifecycle()
 
     val context = LocalContext.current
+    val isTV = LocalIsTV.current
     val fragmentManager = (context as? FragmentActivity)?.supportFragmentManager
 
     val fingerprintController = remember { FingerprintController() }
@@ -389,7 +390,7 @@ fun PlayerView(
                     } ?: return@AndroidView
 
                     //TODO: does not work well if it is created also on mobile, layout is wrong
-                    if (videoResizeManager == null && isAndroidTV(context)) {
+                    if (videoResizeManager == null && isTV) {
                         val dummyFragment = object : Fragment() {
                             override fun getView(): View = parentView
                             override fun getContext(): Context = context
