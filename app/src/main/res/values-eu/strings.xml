@@ -163,4 +163,20 @@
     <string name="player_error_close">Itxi</string>
     <!--endregion Player errors-->
 
+
+    <!-- Control parental: cambio de PIN (móvil) -->
+    <string name="nav_parental_pin">Guraso-kontrola</string>
+    <string name="parental_pin_title">Aldatu guraso-PINa</string>
+    <string name="parental_pin_description">Idatzi 4 zifrako PIN berria. Ez da aurrekoa behar.</string>
+    <string name="parental_pin_new">PIN berria</string>
+    <string name="parental_pin_repeat">Errepikatu PIN berria</string>
+    <string name="parental_pin_save">Gorde PINa</string>
+    <string name="text_input_show">Erakutsi</string>
+    <string name="text_input_hide">Ezkutatu</string>
+    <string name="parental_pin_success">Guraso-PINa aldatu da</string>
+    <string name="parental_pin_error_format">PINak 4 zifra izan behar ditu</string>
+    <string name="parental_pin_error_mismatch">PINak ez datoz bat</string>
+    <string name="parental_pin_error_too_many">Saiakera gehiegi. Saiatu berriro geroago</string>
+    <string name="parental_pin_error_session">Saioa iraungi da. Hasi saioa berriro</string>
+    <string name="parental_pin_error_unavailable">Ezin izan da PINa aldatu. Saiatu berriro geroago</string>
 </resources>

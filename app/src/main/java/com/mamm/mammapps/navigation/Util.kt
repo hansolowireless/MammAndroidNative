@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
@@ -112,6 +113,12 @@ object MenuItems {
             )
 
             AppRoute.ABOUT -> Icon(WifiSignal, contentDescription = null, modifier = iconModifier)
+            AppRoute.PARENTAL_PIN -> Icon(
+                Icons.Default.Lock,
+                contentDescription = null,
+                modifier = iconModifier
+            )
+
             LOGOUT -> Icon(
                 Icons.Default.Person,
                 contentDescription = null,
@@ -145,6 +152,7 @@ object MenuItems {
         AppRoute.SPORTSCALENDAR,
         AppRoute.SEARCH,
         AppRoute.ABOUT,
+        AppRoute.PARENTAL_PIN,
         LOGOUT,
         AppRoute.EXIT
     )

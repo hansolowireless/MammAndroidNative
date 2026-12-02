@@ -27,6 +27,7 @@ import com.mamm.mammapps.data.model.loginwithcode.LoginCodeGenerateRequest
 import com.mamm.mammapps.data.model.loginwithcode.LoginCodeGenerateResponseDto
 import com.mamm.mammapps.data.model.loginwithcode.LoginCodeStatusResponseDto
 import com.mamm.mammapps.data.model.loginwithcode.AuthLoginCodeRequest
+import com.mamm.mammapps.data.model.pin.SetPinRequest
 import okhttp3.ResponseBody
 import retrofit2.Response
 import retrofit2.http.Body
@@ -386,4 +387,14 @@ interface ApiService {
     suspend fun authLoginCode(
         @Body request: AuthLoginCodeRequest
     ): Response<Unit>
+
+    // ---------- API DE USUARIO DEL IDM ----------
+    // El cuerpo de la respuesta no siempre es JSON: se lee como ResponseBody y se decide por el código
+    @POST("tb-user/setPin")
+    @Headers(
+        "Content-Type: application/json"
+    )
+    suspend fun setPin(
+        @Body request: SetPinRequest
+    ): Response<ResponseBody>
 }

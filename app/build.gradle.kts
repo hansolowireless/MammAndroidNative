@@ -24,6 +24,9 @@ fun configureCustomFlavor(
     locatorUrl: String,
     baseUrl: String,
     idmUrl: String,
+    // IDM de idmUrl, como valor del enum IdmSystem (MASMEDIA, ELIGETV o COLOMBIA). El locator lo
+    // puede cambiar en caliente junto con la URL
+    idmSystem: String,
     metricsUrl: String,
     searchUrl: String,
     passwordUrl: String,
@@ -44,6 +47,12 @@ fun configureCustomFlavor(
         buildConfigField("String", "LOCATOR_URL", "\"$locatorUrl\"")
         buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
         buildConfigField("String", "IDM_URL", "\"$idmUrl\"")
+        // Tipado con el enum: un nombre mal escrito no compila
+        buildConfigField(
+            "com.mamm.mammapps.data.model.pin.IdmSystem",
+            "IDM_SYSTEM",
+            "com.mamm.mammapps.data.model.pin.IdmSystem.$idmSystem"
+        )
         buildConfigField("String", "METRICS_URL", "\"$metricsUrl\"")
         buildConfigField("String", "SEARCH_URL", "\"$searchUrl\"")
         buildConfigField("String", "PASSWORD_REC_URL", "\"$passwordUrl\"")
@@ -71,6 +80,7 @@ fun configureFlavorWithMasmediaUrls(
     locatorUrl: String = "https://locator.service.openstream.es/",
     baseUrl: String = "https://dyncont.masmediatv.es/",
     idmUrl: String = "https://idm.masmediatv.es/",
+    idmSystem: String = "MASMEDIA",
     metricsUrl: String = "https://metrics.service.openstream.es/",
     searchUrl: String = "https://indexsrv-masmediatv.service.openstream.es/",
     passwordUrl: String = "https://gestionclientes.masmediatv.es/masmediatv_mngr/",
@@ -90,6 +100,7 @@ fun configureFlavorWithMasmediaUrls(
         locatorUrl = locatorUrl,
         baseUrl = baseUrl,
         idmUrl = idmUrl,
+        idmSystem = idmSystem,
         metricsUrl = metricsUrl,
         searchUrl = searchUrl,
         passwordUrl = passwordUrl,
@@ -114,6 +125,9 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
+        // API de usuario del IDM (cambio de PIN parental): la misma para todos los operadores,
+        // el IDM de cada uno se indica en la petición
+        buildConfigField("String", "USER_API_URL", "\"https://api-idm.masmediatv.es/\"")
     }
 
     signingConfigs {
@@ -216,6 +230,7 @@ android {
             banner = "@drawable/banner_fibrazo",
             //La función de PIN requiere que apunte a Colombia por defecto
             idmUrl = "https://idm.co.masmediatv.es/",
+            idmSystem = "COLOMBIA",
             signingConfig = signingConfigs.getByName("keystoreMamm")
         )
 
@@ -266,6 +281,7 @@ android {
             locatorUrl = "https://idm.openstream.es/",
             baseUrl = "https://dyncont.openstream.es/",
             idmUrl = "https://idm.openstream.es/",
+            idmSystem = "ELIGETV",
             metricsUrl = "https://metrics.service.openstream.es/",
             searchUrl = "https://indexsrv-openstream.service.openstream.es/",
             passwordUrl = "https://gestionclientes.openstream.es/openstream_mngr/",

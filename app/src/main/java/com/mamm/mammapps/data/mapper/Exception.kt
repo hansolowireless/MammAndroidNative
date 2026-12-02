@@ -3,6 +3,7 @@ package com.mamm.mammapps.data.mapper
 import com.mamm.mammapps.domain.model.exception.GetHomeContentException
 import com.mamm.mammapps.domain.model.exception.GetMemoriesException
 import com.mamm.mammapps.domain.model.exception.LoginException
+import com.mamm.mammapps.domain.model.exception.SetPinException
 import com.mamm.mammapps.domain.model.exception.SessionException
 import java.net.HttpURLConnection
 
@@ -37,3 +38,16 @@ fun Int.toSessionException(): SessionException {
         else -> SessionException.Generic("Error with response code: $this")
     }
 }
+
+/** Respuesta de setPin a excepción: se decide solo por el código HTTP (el cuerpo no siempre es JSON). */
+fun Int.toSetPinException(): SetPinException {
+    return when (this) {
+        HttpURLConnection.HTTP_BAD_REQUEST -> SetPinException.InvalidData
+        HttpURLConnection.HTTP_UNAUTHORIZED -> SetPinException.SessionExpired
+        HTTP_TOO_MANY_REQUESTS -> SetPinException.TooManyAttempts
+        else -> SetPinException.Unavailable("Error with response code: $this")
+    }
+}
+
+// HttpURLConnection no tiene constante para el 429
+private const val HTTP_TOO_MANY_REQUESTS = 429

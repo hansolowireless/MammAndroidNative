@@ -164,4 +164,20 @@
     <string name="player_error_close">Cerrar</string>
     <!--endregion Player errors-->
 
+
+    <!-- Control parental: cambio de PIN (móvil) -->
+    <string name="nav_parental_pin">Control parental</string>
+    <string name="parental_pin_title">Cambiar PIN parental</string>
+    <string name="parental_pin_description">Escribe el PIN nuevo de 4 cifras. No hace falta el anterior.</string>
+    <string name="parental_pin_new">PIN nuevo</string>
+    <string name="parental_pin_repeat">Repetir PIN nuevo</string>
+    <string name="parental_pin_save">Guardar PIN</string>
+    <string name="text_input_show">Mostrar</string>
+    <string name="text_input_hide">Ocultar</string>
+    <string name="parental_pin_success">PIN parental cambiado</string>
+    <string name="parental_pin_error_format">El PIN debe tener 4 cifras</string>
+    <string name="parental_pin_error_mismatch">Los PIN no coinciden</string>
+    <string name="parental_pin_error_too_many">Demasiados intentos. Inténtalo más tarde</string>
+    <string name="parental_pin_error_session">Sesión caducada. Vuelve a iniciar sesión</string>
+    <string name="parental_pin_error_unavailable">No se ha podido cambiar el PIN. Inténtalo más tarde</string>
 </resources>

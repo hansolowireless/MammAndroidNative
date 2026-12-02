@@ -13,6 +13,7 @@ import com.mamm.mammapps.data.di.LocatorApi
 import com.mamm.mammapps.data.di.NoBaseUrlApi
 import com.mamm.mammapps.data.di.NoBaseUrlNoRedirectApi
 import com.mamm.mammapps.data.di.QosApi
+import com.mamm.mammapps.data.di.UserApi
 import com.mamm.mammapps.data.extension.correctAdultImages
 import com.mamm.mammapps.util.getCurrentDate
 import com.mamm.mammapps.data.extension.isRedirect
@@ -23,6 +24,9 @@ import com.mamm.mammapps.data.logger.Logger
 import com.mamm.mammapps.data.mapper.toGetHomeContentException
 import com.mamm.mammapps.data.mapper.toGetMemoriesException
 import com.mamm.mammapps.data.mapper.toLoginException
+import com.mamm.mammapps.data.mapper.toSetPinException
+import com.mamm.mammapps.data.model.pin.IdmSystem
+import com.mamm.mammapps.data.model.pin.SetPinRequest
 import com.mamm.mammapps.data.mapper.toSessionException
 import com.mamm.mammapps.data.model.GetBrandedContentResponseDto
 import com.mamm.mammapps.data.model.GetEPGResponseDto
@@ -32,6 +36,7 @@ import com.mamm.mammapps.data.model.bookmark.BookmarkDto
 import com.mamm.mammapps.data.model.bookmark.SetBookmarkRequest
 import com.mamm.mammapps.data.model.diagnostic.DiagResponseDto
 import com.mamm.mammapps.domain.model.about.DownloadSpeedResult
+import com.mamm.mammapps.domain.model.exception.SetPinException
 import com.mamm.mammapps.data.model.login.LocatorResponse
 import com.mamm.mammapps.data.model.login.LoginRequest
 import com.mamm.mammapps.data.model.login.LoginResponse
@@ -76,6 +81,7 @@ class RemoteDatasource @Inject constructor(
     @NoBaseUrlNoRedirectApi private val clmApi: ApiService,
     @QosApi private val qosApi: ApiService,
     @CustomContentApi private val customContentApi: ApiService,
+    @UserApi private val userApi: ApiService,
     @DeviceTypeQualifier private val deviceType: String,
     @DeviceSerialQualifier private val deviceSerial: String,
     @ChromecastDeviceTypeQualifier private val ccastDeviceType: String,
@@ -130,6 +136,21 @@ class RemoteDatasource @Inject constructor(
                 throw HttpException(Response.error<Any>(response.code(), errorBody))
             }
             response.body() ?: throw IllegalStateException("Response body is null")
+        }
+    }
+
+    /** Cambia el PIN parental del usuario del jwtoken. Lanza [SetPinException] si no se cambia. */
+    suspend fun setPin(pin: String, system: IdmSystem) {
+        withContext(Dispatchers.IO) {
+            val response = try {
+                userApi.setPin(SetPinRequest(pinParental = pin, system = system.apiValue))
+            } catch (e: IOException) {
+                throw SetPinException.Unavailable("setPin sin respuesta: ${e.message}")
+            }
+            // No se lee el cuerpo (no siempre es JSON), solo se libera la conexión
+            response.body()?.close()
+            response.errorBody()?.close()
+            if (!response.isSuccessful) throw response.code().toSetPinException()
         }
     }
 

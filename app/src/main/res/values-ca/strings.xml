@@ -163,4 +163,20 @@
     <string name="player_error_close">Tanca</string>
     <!--endregion Player errors-->
 
+
+    <!-- Control parental: cambio de PIN (móvil) -->
+    <string name="nav_parental_pin">Control parental</string>
+    <string name="parental_pin_title">Canviar el PIN parental</string>
+    <string name="parental_pin_description">Escriu el PIN nou de 4 xifres. No cal l\'anterior.</string>
+    <string name="parental_pin_new">PIN nou</string>
+    <string name="parental_pin_repeat">Repeteix el PIN nou</string>
+    <string name="parental_pin_save">Desar el PIN</string>
+    <string name="text_input_show">Mostra</string>
+    <string name="text_input_hide">Amaga</string>
+    <string name="parental_pin_success">PIN parental canviat</string>
+    <string name="parental_pin_error_format">El PIN ha de tenir 4 xifres</string>
+    <string name="parental_pin_error_mismatch">Els PIN no coincideixen</string>
+    <string name="parental_pin_error_too_many">Massa intents. Torna-ho a provar més tard</string>
+    <string name="parental_pin_error_session">La sessió ha caducat. Torna a iniciar la sessió</string>
+    <string name="parental_pin_error_unavailable">No s\'ha pogut canviar el PIN. Torna-ho a provar més tard</string>
 </resources>
