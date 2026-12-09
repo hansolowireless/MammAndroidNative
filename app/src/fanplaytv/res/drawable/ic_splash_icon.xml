@@ -2,8 +2,11 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!--
-    El tamaño y el encuadre los define ya el propio vector, que es cuadrado y lleva
-    el isotipo inscrito en el círculo que deja ver la máscara de la splash screen.
+    La splash de Android 12+ amplía este drawable como el foreground de un icono adaptativo
+    y lo recorta con una máscara circular de la que solo se ve el ~44% central del lienzo
+    (radio ~22%). ic_splash_foreground (drawable-*dpi, 288dp) lleva el lockup apilado
+    FANPLAY + TV con su semidiagonal al 18,5% del lienzo, un ~16% por dentro de la máscara.
+    Con el 28% se cortaba "FANPLAY" por los lados.
     -->
     <item
         android:drawable="@drawable/ic_splash_foreground"
