@@ -120,8 +120,8 @@ android {
         applicationId = "com.mamm.mammapps"
         minSdk = 21
         targetSdk = 35
-        versionCode = 574
-        versionName = "4.8.038"
+        versionCode = 575
+        versionName = "4.8.039"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
