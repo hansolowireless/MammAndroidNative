@@ -119,7 +119,7 @@ android {
     defaultConfig {
         applicationId = "com.mamm.mammapps"
         minSdk = 21
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 575
         versionName = "4.8.039"
 
