@@ -262,7 +262,7 @@ android {
             flavors = this,
             name = "chevere",
             accountUrl = "https://chevere.masmediatv.es/",
-            appId = "darna.openstream.com",
+            appId = "chevere.openstream.com",
             icon = "@mipmap/ic_launcher_chevere",
             iconMobile = "@mipmap/ic_launcher_chevere",
             iconRound = "@mipmap/ic_launcher_chevere_round",
