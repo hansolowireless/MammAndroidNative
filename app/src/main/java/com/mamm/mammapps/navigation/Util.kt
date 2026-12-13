@@ -162,6 +162,14 @@ object MenuItems {
             masterList.filter { it != AppRoute.AMC }
         }
 
+        "chevere" -> {
+            masterList.filter {
+                it != AppRoute.WARNER &&
+                        it != AppRoute.ACONTRA &&
+                        it != AppRoute.AMC
+            }
+        }
+
         "fibrazo" -> {
             masterList.filter {
                 it != AppRoute.MOVIES &&
