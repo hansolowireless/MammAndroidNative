@@ -59,10 +59,6 @@ annotation class CustomContentApi
 @Retention(AnnotationRetention.BINARY)
 annotation class StaticApi
 
-@Qualifier
-@Retention(AnnotationRetention.BINARY)
-annotation class UserApi
-
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
@@ -107,25 +103,6 @@ object NetworkModule {
         return Retrofit.Builder()
             .baseUrl(Config.idmUrl)
             .client(idmClient)
-            .addConverterFactory(GsonConverterFactory.create(gson))
-            .build()
-    }
-
-    @UserApi
-    @Provides
-    @Singleton
-    fun provideUserRetrofit(
-        okHttpClient: OkHttpClient,
-        authInterceptor: AuthInterceptor,
-        gson: Gson
-    ): Retrofit {
-        val userClient = okHttpClient.newBuilder()
-            .addInterceptor(authInterceptor)
-            .build()
-
-        return Retrofit.Builder()
-            .baseUrl(Config.userApiUrl)
-            .client(userClient)
             .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
     }
@@ -265,13 +242,6 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideIdmApi(@IdmApi retrofit: Retrofit): ApiService {
-        return retrofit.create(ApiService::class.java)
-    }
-
-    @UserApi
-    @Provides
-    @Singleton
-    fun provideUserApi(@UserApi retrofit: Retrofit): ApiService {
         return retrofit.create(ApiService::class.java)
     }
 

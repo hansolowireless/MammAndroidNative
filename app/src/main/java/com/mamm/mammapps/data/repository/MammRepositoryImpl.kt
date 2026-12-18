@@ -369,8 +369,7 @@ class MammRepositoryImpl @Inject constructor(
 
     override suspend fun changeParentalPin(pin: String): Result<Unit> {
         return runCatching {
-            // "sistema" es el IDM donde se hizo el login: el jwtoken solo vale en el suyo
-            remoteDatasource.setPin(pin, Config.idmSystem)
+            remoteDatasource.setPin(pin)
             sessionDatasource.updatePinParental(pin)
             logger.debug(TAG, "changeParentalPin PIN parental cambiado")
         }
