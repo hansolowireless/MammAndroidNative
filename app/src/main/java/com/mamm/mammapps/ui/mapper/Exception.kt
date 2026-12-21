@@ -34,7 +34,8 @@ fun SetPinException.toResId(): Int {
         is SetPinException.PinMismatch -> R.string.parental_pin_error_mismatch
         is SetPinException.SessionExpired -> R.string.parental_pin_error_session
         is SetPinException.TooManyAttempts -> R.string.parental_pin_error_too_many
-        // El 400 no es culpa del usuario (el formato ya se ha comprobado): "sistema" no válido...
+        is SetPinException.UserDisabled -> R.string.parental_pin_error_user_disabled
+        // El 400 no es culpa del usuario (el formato ya se ha comprobado)
         is SetPinException.InvalidData,
         is SetPinException.Unavailable -> R.string.parental_pin_error_unavailable
     }

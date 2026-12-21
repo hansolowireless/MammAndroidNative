@@ -13,7 +13,6 @@ import com.mamm.mammapps.data.di.LocatorApi
 import com.mamm.mammapps.data.di.NoBaseUrlApi
 import com.mamm.mammapps.data.di.NoBaseUrlNoRedirectApi
 import com.mamm.mammapps.data.di.QosApi
-import com.mamm.mammapps.data.di.UserApi
 import com.mamm.mammapps.data.extension.correctAdultImages
 import com.mamm.mammapps.util.getCurrentDate
 import com.mamm.mammapps.data.extension.isRedirect
@@ -25,7 +24,6 @@ import com.mamm.mammapps.data.mapper.toGetHomeContentException
 import com.mamm.mammapps.data.mapper.toGetMemoriesException
 import com.mamm.mammapps.data.mapper.toLoginException
 import com.mamm.mammapps.data.mapper.toSetPinException
-import com.mamm.mammapps.data.model.pin.IdmSystem
 import com.mamm.mammapps.data.model.pin.SetPinRequest
 import com.mamm.mammapps.data.mapper.toSessionException
 import com.mamm.mammapps.data.model.GetBrandedContentResponseDto
@@ -81,7 +79,6 @@ class RemoteDatasource @Inject constructor(
     @NoBaseUrlNoRedirectApi private val clmApi: ApiService,
     @QosApi private val qosApi: ApiService,
     @CustomContentApi private val customContentApi: ApiService,
-    @UserApi private val userApi: ApiService,
     @DeviceTypeQualifier private val deviceType: String,
     @DeviceSerialQualifier private val deviceSerial: String,
     @ChromecastDeviceTypeQualifier private val ccastDeviceType: String,
@@ -139,17 +136,17 @@ class RemoteDatasource @Inject constructor(
         }
     }
 
-    /** Cambia el PIN parental del usuario del jwtoken. Lanza [SetPinException] si no se cambia. */
-    suspend fun setPin(pin: String, system: IdmSystem) {
+    /**
+     * Cambia el PIN parental del usuario del jwtoken en el IDM de la sesión (el mismo del login).
+     * Lanza [SetPinException] si no se cambia.
+     */
+    suspend fun setPin(pin: String) {
         withContext(Dispatchers.IO) {
             val response = try {
-                userApi.setPin(SetPinRequest(pinParental = pin, system = system.apiValue))
+                idmApi.setPin(SetPinRequest(pinParental = pin))
             } catch (e: IOException) {
                 throw SetPinException.Unavailable("setPin sin respuesta: ${e.message}")
             }
-            // No se lee el cuerpo (no siempre es JSON), solo se libera la conexión
-            response.body()?.close()
-            response.errorBody()?.close()
             if (!response.isSuccessful) throw response.code().toSetPinException()
         }
     }

@@ -137,8 +137,7 @@ fun ParentalPinScreen(
                 PrimaryButton(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(R.string.parental_pin_save),
-                    onClick = submit,
-                    enabled = viewModel.isValidPin(pin) && repeatedPin.length == PIN_LENGTH
+                    onClick = submit
                 )
             }
             (uiState as? UIState.Error)?.throwable?.let { error ->

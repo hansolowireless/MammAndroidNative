@@ -3,6 +3,7 @@ package com.mamm.mammapps.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mamm.mammapps.data.logger.Logger
+import com.mamm.mammapps.domain.model.exception.SetPinException
 import com.mamm.mammapps.domain.usecases.pin.ChangeParentalPinUseCase
 import com.mamm.mammapps.ui.model.uistate.UIState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -25,13 +26,16 @@ class ParentalPinViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<UIState<Unit>>(UIState.Idle)
     val uiState: StateFlow<UIState<Unit>> = _uiState.asStateFlow()
 
-    fun isValidPin(pin: String): Boolean = changeParentalPinUseCase.isValid(pin)
-
     fun changePin(pin: String, repeatedPin: String) {
         if (_uiState.value == UIState.Loading) return
+        // Los datos mal escritos se avisan sin llamar al servidor
+        validate(pin, repeatedPin)?.let { error ->
+            _uiState.value = UIState.Error(throwable = error)
+            return
+        }
         viewModelScope.launch {
             _uiState.value = UIState.Loading
-            _uiState.value = changeParentalPinUseCase(pin, repeatedPin).fold(
+            _uiState.value = changeParentalPinUseCase(pin).fold(
                 onSuccess = { UIState.Success(Unit) },
                 onFailure = { error ->
                     logger.error(TAG, "changePin error: $error")
@@ -39,6 +43,13 @@ class ParentalPinViewModel @Inject constructor(
                 }
             )
         }
+    }
+
+    /** Comprueba el formulario en el orden de los campos; null si está bien. */
+    private fun validate(pin: String, repeatedPin: String): SetPinException? = when {
+        !changeParentalPinUseCase.isValidFormat(pin) -> SetPinException.InvalidFormat
+        pin != repeatedPin -> SetPinException.PinMismatch
+        else -> null
     }
 
     fun resetState() {

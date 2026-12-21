@@ -39,11 +39,12 @@ fun Int.toSessionException(): SessionException {
     }
 }
 
-/** Respuesta de setPin a excepción: se decide solo por el código HTTP (el cuerpo no siempre es JSON). */
+/** Respuesta de aaservice/setPin a excepción: se decide solo por el código HTTP. */
 fun Int.toSetPinException(): SetPinException {
     return when (this) {
         HttpURLConnection.HTTP_BAD_REQUEST -> SetPinException.InvalidData
         HttpURLConnection.HTTP_UNAUTHORIZED -> SetPinException.SessionExpired
+        HttpURLConnection.HTTP_FORBIDDEN -> SetPinException.UserDisabled
         HTTP_TOO_MANY_REQUESTS -> SetPinException.TooManyAttempts
         else -> SetPinException.Unavailable("Error with response code: $this")
     }
