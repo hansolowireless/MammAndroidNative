@@ -177,6 +177,7 @@
     <string name="parental_pin_error_format">O PIN debe ter 4 cifras</string>
     <string name="parental_pin_error_mismatch">Os PIN non coinciden</string>
     <string name="parental_pin_error_too_many">Demasiados intentos. Téntao máis tarde</string>
+    <string name="parental_pin_error_user_disabled">A túa conta está desactivada</string>
     <string name="parental_pin_error_session">A sesión caducou. Volve iniciar sesión</string>
     <string name="parental_pin_error_unavailable">Non se puido cambiar o PIN. Téntao máis tarde</string>
 </resources>

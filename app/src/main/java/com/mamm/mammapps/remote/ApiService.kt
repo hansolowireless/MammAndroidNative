@@ -389,13 +389,12 @@ interface ApiService {
     ): Response<Unit>
 
     // ---------- PIN PARENTAL (IDM de la sesión) ----------
-    // El cuerpo de la respuesta no siempre es JSON: se lee como ResponseBody y se decide por el código
-    @POST("tb-user/setPin")
+    @POST("aaservice/setPin")
     @Headers(
         "Content-Type: application/json",
         "${ApiServiceConstant.URL_TYPE_HEADER}:${ApiServiceConstant.URL_TYPE_IDM}"
     )
     suspend fun setPin(
         @Body request: SetPinRequest
-    ): Response<ResponseBody>
+    ): Response<Unit>
 }

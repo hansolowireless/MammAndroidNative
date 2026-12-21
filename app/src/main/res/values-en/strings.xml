@@ -177,6 +177,7 @@
     <string name="parental_pin_error_format">The PIN must have 4 digits</string>
     <string name="parental_pin_error_mismatch">The PINs don\'t match</string>
     <string name="parental_pin_error_too_many">Too many attempts. Please try again later</string>
+    <string name="parental_pin_error_user_disabled">Your account is disabled</string>
     <string name="parental_pin_error_session">Session expired. Please sign in again</string>
     <string name="parental_pin_error_unavailable">The PIN could not be changed. Please try again later</string>
 </resources>

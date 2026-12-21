@@ -147,9 +147,6 @@ class RemoteDatasource @Inject constructor(
             } catch (e: IOException) {
                 throw SetPinException.Unavailable("setPin sin respuesta: ${e.message}")
             }
-            // No se lee el cuerpo (no siempre es JSON), solo se libera la conexión
-            response.body()?.close()
-            response.errorBody()?.close()
             if (!response.isSuccessful) throw response.code().toSetPinException()
         }
     }

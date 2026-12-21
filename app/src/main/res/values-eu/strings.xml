@@ -177,6 +177,7 @@
     <string name="parental_pin_error_format">PINak 4 zifra izan behar ditu</string>
     <string name="parental_pin_error_mismatch">PINak ez datoz bat</string>
     <string name="parental_pin_error_too_many">Saiakera gehiegi. Saiatu berriro geroago</string>
+    <string name="parental_pin_error_user_disabled">Zure kontua desaktibatuta dago</string>
     <string name="parental_pin_error_session">Saioa iraungi da. Hasi saioa berriro</string>
     <string name="parental_pin_error_unavailable">Ezin izan da PINa aldatu. Saiatu berriro geroago</string>
 </resources>
