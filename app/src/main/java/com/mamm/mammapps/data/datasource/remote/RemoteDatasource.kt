@@ -13,7 +13,6 @@ import com.mamm.mammapps.data.di.LocatorApi
 import com.mamm.mammapps.data.di.NoBaseUrlApi
 import com.mamm.mammapps.data.di.NoBaseUrlNoRedirectApi
 import com.mamm.mammapps.data.di.QosApi
-import com.mamm.mammapps.data.extension.correctAdultImages
 import com.mamm.mammapps.util.getCurrentDate
 import com.mamm.mammapps.data.extension.isRedirect
 import com.mamm.mammapps.data.extension.toEPGRequestDate
@@ -284,8 +283,7 @@ class RemoteDatasource @Inject constructor(
                     val errorBody = it.errorBody()?.string()?.toResponseBody()
                     throw HttpException(Response.error<Any>(it.code(), errorBody))
                 }
-                val adultsData = it.body() ?: throw IllegalStateException("Response body is null")
-                adultsData.correctAdultImages()
+                it.body() ?: throw IllegalStateException("Response body is null")
             }
         }
     }
