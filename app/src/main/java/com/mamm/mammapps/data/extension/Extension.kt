@@ -1,10 +1,8 @@
 package com.mamm.mammapps.data.extension
 
-import com.mamm.mammapps.data.model.GetBrandedContentResponseDto
 import com.mamm.mammapps.data.model.GetHomeContentResponseDto
 import com.mamm.mammapps.data.model.metadata.MetadataDto
 import com.mamm.mammapps.domain.model.entity.Event
-import com.mamm.mammapps.ui.extension.adult
 import com.mamm.mammapps.util.getCurrentDate
 import retrofit2.Response
 import java.time.LocalDate
@@ -35,25 +33,6 @@ fun GetHomeContentResponseDto.transformData(
     this.copy(
         contents = transformedContents,
         channels = transformedChannels
-    )
-}
-
-fun GetBrandedContentResponseDto.correctAdultImages(
-): GetBrandedContentResponseDto = run {
-    val transformedEvents = events?.map {
-        it.copy(
-            posterLogo = it.posterLogo?.adult(),
-        )
-    }
-    val transformedVods = vods?.map {
-        it.copy(
-            posterLogo = it.posterLogo?.adult(),
-            contentLogo = it.contentLogo?.adult()
-        )
-    }
-    this.copy(
-        events = transformedEvents,
-        vods = transformedVods
     )
 }
 
