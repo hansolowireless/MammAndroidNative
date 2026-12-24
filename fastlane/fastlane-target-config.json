@@ -34,5 +34,11 @@
     "flavor": "chevere",
     "service_account": "fastlane-keys/fastlane-project-421216-597050ff9e2a.json",
     "aab_path": "app/build/outputs/bundle/chevereRelease/app-chevere-release.aab"
+  },
+  "torole": {
+    "package_name": "torole.openstream.com",
+    "flavor": "torole",
+    "service_account": "fastlane-keys/fastlane-project-421216-597050ff9e2a.json",
+    "aab_path": "app/build/outputs/bundle/toroleRelease/app-torole-release.aab"
   }
 }

@@ -148,7 +148,7 @@ fun Bookmark.toContentEntityUI(): ContentEntityUI? {
     val id = id ?: return null
     return ContentEntityUI(
         identifier = ContentIdentifier.fromFormat(format = format, id = id),
-        imageUrl = posterLogo.orEmpty(),
+        imageUrl = posterLogo.orEmpty().ifBlank { logoURL.orEmpty() },
         horizontalImageUrl = logoURL.orEmpty(),
         title = title.orEmpty(),
         detailInfo = DetailInfoUI(
