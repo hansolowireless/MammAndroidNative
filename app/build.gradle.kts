@@ -275,6 +275,31 @@ android {
             signingConfig = signingConfigs.getByName("keystoreDiego")
         )
 
+        // Torole (antigua GoAndGo). Backend propio de GoAndGo, migrado del Flutter legacy (openstream_flutter_rw).
+        // URLs fijas (DYNAMIC_URLS = false): el locator-go del Flutter ya no resuelve DNS. locatorUrl
+        // apunta a su propio IDM (como eligetv) y solo se usa para el login con código de TV
+        configureCustomFlavor(
+            flavors = this,
+            name = "torole",
+            appId = "torole.openstream.com",
+            icon = "@mipmap/ic_launcher_torole",
+            iconMobile = "@mipmap/ic_launcher_torole",
+            iconRound = "@mipmap/ic_launcher_torole_round",
+            banner = "@drawable/banner_torole",
+            locatorUrl = "https://idm-esp.goandgo.masmediatv.es/",
+            baseUrl = "https://dycontent-esp.goandgo.masmediatv.es/",
+            idmUrl = "https://idm-esp.goandgo.masmediatv.es/",
+            metricsUrl = "https://metrics.service.openstream.es/",
+            searchUrl = "https://indexsrv-esp.goandgo.masmediatv.es/",
+            passwordUrl = "https://cms-esp.goandgo.masmediatv.es/masmediatv_mngr/",
+            // TODO: falta la página de recuperar contraseña del operador; hoy redirige a toroletv.app, sin HTTPS válido
+            accountUrl = "https://torole.masmediatv.es/",
+            staticServiceUrl = "https://static.masmediatv.com/",
+            dynamicUrls = false,
+            operatorNameDRM = "goandgo",
+            signingConfig = signingConfigs.getByName("keystoreMamm")
+        )
+
     }
 
 }

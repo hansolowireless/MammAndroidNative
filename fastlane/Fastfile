@@ -172,6 +172,11 @@ platform :android do
     deploy(target: "chevere", rollout: options[:rollout], track: options[:track])
   end
 
+  desc "Deploy Torole"
+  lane :deploy_torole do |options|
+    deploy(target: "torole", rollout: options[:rollout], track: options[:track])
+  end
+
   desc "Deploy de todos los flavors a Google Play"
   lane :deploy_all do |options|
     deploy_masmedia(options)

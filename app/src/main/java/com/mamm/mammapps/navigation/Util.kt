@@ -199,6 +199,21 @@ object MenuItems {
             }
         }
 
+        // Como en el Flutter legacy: inicio y canales, sin categorías
+        "torole" -> {
+            masterList.filter {
+                it in setOf(
+                    AppRoute.HOME,
+                    AppRoute.CHANNELS,
+                    AppRoute.SEARCH,
+                    AppRoute.ABOUT,
+                    AppRoute.PARENTAL_PIN,
+                    LOGOUT,
+                    AppRoute.EXIT
+                )
+            }
+        }
+
         else -> {
             masterList
         }
