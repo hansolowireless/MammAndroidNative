@@ -292,8 +292,7 @@ android {
             metricsUrl = "https://metrics.service.openstream.es/",
             searchUrl = "https://indexsrv-esp.goandgo.masmediatv.es/",
             passwordUrl = "https://cms-esp.goandgo.masmediatv.es/masmediatv_mngr/",
-            // TODO: falta la página de recuperar contraseña del operador; hoy redirige a toroletv.app, sin HTTPS válido
-            accountUrl = "https://torole.masmediatv.es/",
+            accountUrl = "https://micuenta.torole.masmediatv.es/",
             staticServiceUrl = "https://static.masmediatv.com/",
             dynamicUrls = false,
             operatorNameDRM = "goandgo",
